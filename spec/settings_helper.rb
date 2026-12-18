@@ -41,6 +41,7 @@ class BareosResourceHelper
       val = '1337 sec'
     when 'boolean', 'bit'
       val = false
+      result = 'no'
     when 'address'
       val = 'host.name.com'
     when 'addresses', 'include_exclude_item', 'runscript', 'hash'

@@ -120,6 +120,10 @@ module Puppet::Parser::Functions
         end
         # rubocop:enable Style/SoleNestedConditional
 
+        # Bareos deprecated true/false for booleans and never accepted on/off,
+        # so always write yes/no.
+        value = %w[yes on true].include?(value.to_s.downcase) ? 'yes' : 'no' if %w[boolean bit].include?(type)
+
         if value.is_a?(Hash)
           final_settings.push "#{indent}#{directive}#{hash_separator}{"
           value.each do |k, v|
