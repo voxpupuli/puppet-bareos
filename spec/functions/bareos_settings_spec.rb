@@ -105,9 +105,15 @@ describe 'bareos_settings' do
 
   context 'type is boolean' do
     %w[boolean bit].each do |type|
-      it 'runs with compatible values' do
-        ['yes', 'NO', 'on', 'OFF', 'TRUE', 'false', true, false].each do |val|
-          is_expected.to run.with_params([val, 'Test', type, true]).and_return("#{indent_default}Test = #{val}")
+      it 'writes true values as yes' do
+        ['yes', 'YES', 'on', 'ON', 'true', 'TRUE', true].each do |val|
+          is_expected.to run.with_params([val, 'Test', type, true]).and_return("#{indent_default}Test = yes")
+        end
+      end
+
+      it 'writes false values as no' do
+        ['no', 'NO', 'off', 'OFF', 'false', 'FALSE', false].each do |val|
+          is_expected.to run.with_params([val, 'Test', type, true]).and_return("#{indent_default}Test = no")
         end
       end
 
