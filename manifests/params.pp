@@ -7,6 +7,7 @@ class bareos::params {
   $file_group = 'bareos'
   $config_dir = '/etc/bareos'
   $config_dir_webui = '/etc/bareos-webui'
+  $config_dir_webui_vue = '/etc/bareos-webui-proxy'
 
   $python_plugin = $facts['os']['family'] ? {
     'Debian' => 'python3-plugin',
@@ -57,4 +58,8 @@ class bareos::params {
   # webui
   $webui_package_name = 'bareos-webui'
   $webui_service_name = 'apache2'
+
+  # webui vue
+  $webui_vue_package_name = ['bareos-webui-vue', 'bareos-webui-proxy']
+  $webui_vue_service_name = 'bareos-webui-proxy'
 }

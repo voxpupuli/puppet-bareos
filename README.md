@@ -15,6 +15,7 @@
   1. [Monitor (Tray)](#monitor)
   1. [Storage](#storage)
   1. [Web UI](#webui)
+  1. [Web UI Vue](#webui-vue)
   1. [Hiera](#hiera)
 1. [Limitations - OS compatibility, etc.](#limitations)
 
@@ -391,9 +392,47 @@ Additional configuration is required on the **Director** server.
 }
 ```
 
+### WebUI Vue
+`Class bareos::webui_vue`
+
+This class manages the Vue-based bareos webui, which replaces the PHP webui (`bareos::webui`).
+The PHP webui reaches its end of life with Bareos 27.
+
+It installs the `bareos-webui-vue` and `bareos-webui-proxy` packages and manages the
+`bareos-webui-proxy` service and its configuration `/etc/bareos-webui-proxy/bareos-webui-proxy.ini`.
+The Apache configuration is shipped and enabled by the `bareos-webui-vue` package, the webui is
+available at `/bareos/`.
+
+By default the proxy connects to a director named `bareos-dir` on localhost.
+Use `local_dir_name` if your local director has a different name, or disable it with `manage_local_dir`.
+
+```puppet
+class { 'bareos::webui_vue':
+  session_idle_timeout_minutes => 60,
+}
+```
+
+This class will be automatically included when a resource is defined.
+
+#### Director - Define bareos::webui_vue::director
+
+Configures a director the webui can connect to.
+The title is shown in the login form of the webui and is used as the name of the director, unless `director_name` is set.
+
+```puppet
+bareos::webui_vue::director { 'site-b':
+  address       => 'dr.example.com',
+  director_name => 'bareos-dir',
+}
+```
+
+The same console and profile resources as for the PHP webui are required on the **Director** server.
+The Vue-based webui negotiates TLS-PSK by default.
+Set `tls_psk_disable => true` to connect to a director with consoles using `tls_enable => false`.
+
 ### Hiera
 Since define ressource are used in the module they can not be used directly via hiera. Execptions are ofcourse the three classes mentioned in [Reference](#reference).
-But there exist hashes for the configuration directives in the `bareos::director` and the `bareos::webui` classes which can be used via hiera.
+But there exist hashes for the configuration directives in the `bareos::director`, the `bareos::webui` and the `bareos::webui_vue` classes which can be used via hiera.
 
 ```
 classes:

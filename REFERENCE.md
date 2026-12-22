@@ -29,6 +29,7 @@
 * [`bareos::storage`](#bareos--storage): Manage a Bareos Storage Daemon
 * [`bareos::storage::storage`](#bareos--storage--storage): Manage a Bareos Storage Daemon's Sd->Storage resource
 * [`bareos::webui`](#bareos--webui): Manage the Bareos WebUI
+* [`bareos::webui_vue`](#bareos--webui_vue): Manage the Vue-based Bareos WebUI
 
 ### Defined types
 
@@ -59,6 +60,7 @@
 * [`bareos::storage::messages`](#bareos--storage--messages): Manage a Bareos Sd->Messages resource for the Storage Daemon
 * [`bareos::storage::ndmp`](#bareos--storage--ndmp): Manage a Bareos Sd->Ndmp resource for the Storage Daemon
 * [`bareos::webui::director`](#bareos--webui--director): Manage a Director for use with the Bareos WebUI
+* [`bareos::webui_vue::director`](#bareos--webui_vue--director): Manage a Director for use with the Vue-based Bareos WebUI
 
 ### Functions
 
@@ -3282,6 +3284,189 @@ Default value: `''`
 Data type: `Any`
 
 
+
+Default value: `{}`
+
+### <a name="bareos--webui_vue"></a>`bareos::webui_vue`
+
+Manage the Vue-based Bareos WebUI, which replaces the PHP WebUI (`bareos::webui`). It consists
+of a static bundle served by Apache and the bareos-webui-proxy service, which forwards the
+requests of the WebUI to the Bareos Directors. This class installs both packages, manages the
+proxy service and its configuration. Automatically included when a
+`bareos::webui_vue::director` resource is defined.
+
+The Apache configuration is shipped and enabled by the bareos-webui-vue package and is not
+managed by this class.
+
+#### Parameters
+
+The following parameters are available in the `bareos::webui_vue` class:
+
+* [`manage_service`](#-bareos--webui_vue--manage_service)
+* [`manage_package`](#-bareos--webui_vue--manage_package)
+* [`package_name`](#-bareos--webui_vue--package_name)
+* [`package_ensure`](#-bareos--webui_vue--package_ensure)
+* [`service_name`](#-bareos--webui_vue--service_name)
+* [`service_ensure`](#-bareos--webui_vue--service_ensure)
+* [`service_enable`](#-bareos--webui_vue--service_enable)
+* [`config_dir`](#-bareos--webui_vue--config_dir)
+* [`listen_address`](#-bareos--webui_vue--listen_address)
+* [`listen_port`](#-bareos--webui_vue--listen_port)
+* [`log_level`](#-bareos--webui_vue--log_level)
+* [`session_idle_timeout_minutes`](#-bareos--webui_vue--session_idle_timeout_minutes)
+* [`session_absolute_lifetime_hours`](#-bareos--webui_vue--session_absolute_lifetime_hours)
+* [`max_unauthenticated_connections`](#-bareos--webui_vue--max_unauthenticated_connections)
+* [`manage_local_dir`](#-bareos--webui_vue--manage_local_dir)
+* [`local_dir_name`](#-bareos--webui_vue--local_dir_name)
+* [`directors`](#-bareos--webui_vue--directors)
+
+##### <a name="-bareos--webui_vue--manage_service"></a>`manage_service`
+
+Data type: `Boolean`
+
+Whether puppet should manage the bareos-webui-proxy service
+
+Default value: `$bareos::manage_service`
+
+##### <a name="-bareos--webui_vue--manage_package"></a>`manage_package`
+
+Data type: `Boolean`
+
+Whether puppet should install the packages
+
+Default value: `$bareos::manage_package`
+
+##### <a name="-bareos--webui_vue--package_name"></a>`package_name`
+
+Data type: `Variant[String[1], Array[String[1]]]`
+
+Name of the packages which should be installed
+
+Default value: `$bareos::webui_vue_package_name`
+
+##### <a name="-bareos--webui_vue--package_ensure"></a>`package_ensure`
+
+Data type: `String`
+
+Package version to be installed
+
+Default value: `$bareos::package_ensure`
+
+##### <a name="-bareos--webui_vue--service_name"></a>`service_name`
+
+Data type: `String[1]`
+
+Name of the proxy service
+
+Default value: `$bareos::webui_vue_service_name`
+
+##### <a name="-bareos--webui_vue--service_ensure"></a>`service_ensure`
+
+Data type: `String`
+
+Service state which should be ensured
+
+Default value: `$bareos::service_ensure`
+
+##### <a name="-bareos--webui_vue--service_enable"></a>`service_enable`
+
+Data type: `Boolean`
+
+Whether puppet should enable the proxy service
+
+Default value: `$bareos::service_enable`
+
+##### <a name="-bareos--webui_vue--config_dir"></a>`config_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+Directory of the proxy configuration. The proxy only reads its configuration from
+`/etc/bareos-webui-proxy` unless it is started with `--config`.
+
+Default value: `$bareos::config_dir_webui_vue`
+
+##### <a name="-bareos--webui_vue--listen_address"></a>`listen_address`
+
+Data type: `Optional[Stdlib::Host]`
+
+Address the proxy binds to
+
+Bareos Default: localhost
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--listen_port"></a>`listen_port`
+
+Data type: `Optional[Stdlib::Port]`
+
+Port the proxy listens on. The Apache configuration shipped with the package expects
+the proxy on port 9104.
+
+Bareos Default: 9104
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--log_level"></a>`log_level`
+
+Data type: `Optional[Enum['debug', 'info', 'warn', 'error']]`
+
+Minimum log level
+
+Bareos Default: info
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--session_idle_timeout_minutes"></a>`session_idle_timeout_minutes`
+
+Data type: `Optional[Integer[1]]`
+
+Minutes of inactivity before a session is invalidated
+
+Bareos Default: 30
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--session_absolute_lifetime_hours"></a>`session_absolute_lifetime_hours`
+
+Data type: `Optional[Integer[1]]`
+
+Maximum session lifetime in hours regardless of activity
+
+Bareos Default: 8
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--max_unauthenticated_connections"></a>`max_unauthenticated_connections`
+
+Data type: `Optional[Integer[1]]`
+
+Maximum concurrent connections that have not yet completed login
+
+Bareos Default: 100
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--manage_local_dir"></a>`manage_local_dir`
+
+Data type: `Boolean`
+
+Setup the Director running on localhost
+
+Default value: `true`
+
+##### <a name="-bareos--webui_vue--local_dir_name"></a>`local_dir_name`
+
+Data type: `Bareos::Resource`
+
+Name of the Director running on localhost
+
+Default value: `'bareos-dir'`
+
+##### <a name="-bareos--webui_vue--directors"></a>`directors`
+
+Data type: `Hash[String[1], Hash]`
+
+Hash of `bareos::webui_vue::director` resources to create
 
 Default value: `{}`
 
@@ -11329,6 +11514,96 @@ Pam Console Password
 Bareos datatype: res
 Bareos default: not set
 Required: false
+
+Default value: `undef`
+
+### <a name="bareos--webui_vue--director"></a>`bareos::webui_vue::director`
+
+Configures a Director the bareos-webui-proxy connects to. The title is shown as a selectable
+Director in the login form of the WebUI and is used as the name of the Director, unless
+`director_name` is set.
+
+#### Parameters
+
+The following parameters are available in the `bareos::webui_vue::director` defined type:
+
+* [`ensure`](#-bareos--webui_vue--director--ensure)
+* [`address`](#-bareos--webui_vue--director--address)
+* [`port`](#-bareos--webui_vue--director--port)
+* [`director_name`](#-bareos--webui_vue--director--director_name)
+* [`tls_psk_disable`](#-bareos--webui_vue--director--tls_psk_disable)
+* [`pam_console_name`](#-bareos--webui_vue--director--pam_console_name)
+* [`pam_console_password`](#-bareos--webui_vue--director--pam_console_password)
+
+##### <a name="-bareos--webui_vue--director--ensure"></a>`ensure`
+
+Data type: `Enum['present', 'absent']`
+
+present or absent the Director section.
+
+Default value: `present`
+
+##### <a name="-bareos--webui_vue--director--address"></a>`address`
+
+Data type: `Optional[Stdlib::Host]`
+
+Hostname or IP address of the Bareos Director
+
+Bareos Default: localhost
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--director--port"></a>`port`
+
+Data type: `Optional[Stdlib::Port]`
+
+Port the Bareos Director listens on
+
+Bareos Default: 9101
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--director--director_name"></a>`director_name`
+
+Data type: `Optional[Bareos::Resource]`
+
+Real name of the Director as announced in its greeting banner. Set this when the title
+differs from the name of the Director.
+
+Bareos Default: the name of the section
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--director--tls_psk_disable"></a>`tls_psk_disable`
+
+Data type: `Optional[Boolean]`
+
+Disable TLS-PSK for the connection to this Director. Required for Director consoles with
+`TLS Enable = no`. Not allowed with the PAM console settings.
+
+Bareos Default: no
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--director--pam_console_name"></a>`pam_console_name`
+
+Data type: `Optional[Bareos::Resource]`
+
+Name of the Director Console resource used for PAM authentication. Has to be set together
+with `pam_console_password`.
+
+Bareos Default: not set
+
+Default value: `undef`
+
+##### <a name="-bareos--webui_vue--director--pam_console_password"></a>`pam_console_password`
+
+Data type: `Optional[String[1]]`
+
+Password of the Director Console resource used for PAM authentication. Users log in with
+their own PAM credentials and do not need to know this password.
+
+Bareos Default: not set
 
 Default value: `undef`
 

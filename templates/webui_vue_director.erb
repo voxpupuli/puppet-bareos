@@ -1,0 +1,18 @@
+
+[<%= @title %>]
+<%- if @address -%>
+address = <%= @address %>
+<%- end -%>
+<%- if @port -%>
+port = <%= @port %>
+<%- end -%>
+<%- if @director_name -%>
+director_name = <%= @director_name %>
+<%- end -%>
+<%- unless @tls_psk_disable.nil? -%>
+tls_psk_disable = <%= @tls_psk_disable ? 'yes' : 'no' %>
+<%- end -%>
+<%- if @pam_console_name -%>
+pam_console_name = <%= @pam_console_name %>
+pam_console_password = "<%= @pam_console_password.gsub(/[\\"]/) { |c| "\\#{c}" } %>"
+<%- end -%>

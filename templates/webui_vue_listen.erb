@@ -1,0 +1,20 @@
+# This file is managed by puppet
+[listen]
+<%- if @listen_address -%>
+address = <%= @listen_address %>
+<%- end -%>
+<%- if @listen_port -%>
+port = <%= @listen_port %>
+<%- end -%>
+<%- if @log_level -%>
+log_level = <%= @log_level %>
+<%- end -%>
+<%- if @session_idle_timeout_minutes -%>
+session_idle_timeout_minutes = <%= @session_idle_timeout_minutes %>
+<%- end -%>
+<%- if @session_absolute_lifetime_hours -%>
+session_absolute_lifetime_hours = <%= @session_absolute_lifetime_hours %>
+<%- end -%>
+<%- if @max_unauthenticated_connections -%>
+max_unauthenticated_connections = <%= @max_unauthenticated_connections %>
+<%- end -%>
